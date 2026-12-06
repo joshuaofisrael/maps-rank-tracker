@@ -1,0 +1,9 @@
+# One-business scan reports. Meta robots on results/index.html carries the same instruction.
+/results
+  X-Robots-Tag: noindex, follow
+
+/results/
+  X-Robots-Tag: noindex, follow
+
+/results/*
+  X-Robots-Tag: noindex, follow
