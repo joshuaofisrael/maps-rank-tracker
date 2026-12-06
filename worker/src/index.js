@@ -61,14 +61,16 @@ export default {
       if (path === "/api/sample-status") { const st = await sampleState(env); delete st.serpapi_left; return json(env, req, st, 200, { "Cache-Control": "public, max-age=120" }); }
       if (path === "/api/health") return json(env, req, { ok: true, provider: providerName, ...(await usageStatus(env)) });
 
-      // Public, shareable result (id is 128-bit random, unguessable).
+      // Shareable result for one business (id is 128-bit random, unguessable).
+      // Machine output, not an article: ask crawlers not to index the payload.
       if (req.method === "GET" && path.startsWith("/api/results/")) {
         const id = path.split("/").pop();
-        if (!/^[a-f0-9]{32}$/.test(id)) return json(env, req, { error: "Not found" }, 404);
+        const noindex = { "X-Robots-Tag": "noindex" };
+        if (!/^[a-f0-9]{32}$/.test(id)) return json(env, req, { error: "Not found" }, 404, noindex);
         const r = await env.DB.prepare("SELECT id,business,keyword,location,center_lat,center_lng,grid_size,radius_km,provider,demo,results,created_at FROM scans WHERE id=?1").bind(id).first();
-        if (!r) return json(env, req, { error: "Not found" }, 404);
+        if (!r) return json(env, req, { error: "Not found" }, 404, noindex);
         const results = JSON.parse(r.results);
-        return json(env, req, { ...r, demo: !!r.demo, results, summary: summarize(results) }, 200, { "Cache-Control": "public, max-age=300" });
+        return json(env, req, { ...r, demo: !!r.demo, results, summary: summarize(results) }, 200, { "Cache-Control": "public, max-age=300", ...noindex });
       }
 
       if (req.method === "GET" && path === "/api/auth/verify") {

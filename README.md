@@ -15,4 +15,5 @@ All code, UI, copy, the RankFootprint name, logo (assets/logo.svg) and feature n
 
 ## SEO
 - IndexNow key file at repo root (`<key>.txt`); ping script: `scripts/indexnow-ping.sh`.
-- Organization JSON-LD: Joshua Israel Ventures LLC (publisher on every page).
+- Organization JSON-LD uses the RankFootprint brand. Legal pages name the operating company.
+- Individual scan reports (`/results/?id=`) are noindex and are not in the sitemap. Leave them that way. Do not publish them as case studies.

@@ -6,7 +6,7 @@ Cloudflare Worker + D1 (users, magic-link sessions, scans, leads) + KV (monthly 
 Endpoints
 - `GET /api/health`: provider + searches used this month / cap
 - `POST /api/free-scan` `{business, location, keyword, email}`: locates the business (1 search) and runs a 3×3 grid (9), saves it, emails the share link (if email is enabled). Limits: 1 per email/day, 2 per IP/day, `FREE_SCANS_PER_DAY` overall
-- `GET /api/results/:id`: public shareable result (128-bit random id)
+- `GET /api/results/:id`: shareable result for one business (128 bit random id). Response sends `X-Robots-Tag: noindex`. The HTML report at `/results/` is also noindex and is not in the sitemap.
 - `POST /api/scan` (signed in): custom grid limited by plan (starter 5×5, growth 7×7, agency 9×9)
 - `POST /api/auth/request` / `GET /api/auth/verify` / `GET /api/me` / `POST /api/auth/logout`: passwordless magic link
 - `POST /api/billing/portal`: Stripe customer portal session. `POST /api/stripe/webhook`: plan sync (signature-verified)
