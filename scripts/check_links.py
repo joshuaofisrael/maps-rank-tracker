@@ -10,13 +10,7 @@ from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 HREF = re.compile(r"""(?:href|src)=["']([^"']+)["']""", re.I)
-SALES = re.compile(r"See pricing|plans from \$19|Join the early list|Founding plans", re.I)
-PAID_OK = {
-    "pricing.html",
-    "free-scan.html",
-    "thank-you.html",
-    "account/index.html",
-}
+SALES = re.compile(r"See pricing|plans from \$19|Join the early list|Founding plans|Optional paid help", re.I)
 AI_LABEL = re.compile(r"AI generated", re.I)
 
 
@@ -64,8 +58,8 @@ def main() -> int:
         rel = page.relative_to(ROOT).as_posix()
         if SALES.search(text):
             errors.append(f"{rel}: leftover sales-wall copy")
-        if "buy.stripe.com" in text and rel not in PAID_OK:
-            errors.append(f"{rel}: Stripe checkout link outside the optional paid pages")
+        if "buy.stripe.com" in text or "billing.stripe.com" in text:
+            errors.append(f"{rel}: Stripe checkout or billing link")
         if rel == "index.html":
             nav = text.split("<nav>", 1)[-1].split("</nav>", 1)[0]
             hero = text.split('class="hero"', 1)[-1].split("</div>", 1)[0]

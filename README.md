@@ -6,7 +6,8 @@ Free Google Business Profile and local Maps reference. Static site (no required 
 - `/help/` evergreen guides on categories, suspensions, service-area rules, citations, reviews, and local 3-pack ranking
 - `/tools/` GBP checklist and citation/review-link generator
 - About, editorial policy, privacy, and contact pages name Joshua Israel Ventures LLC as operator
-- Optional paid help stays on `/pricing.html` and is linked only from the footer, not the main nav
+- Visitors who want more information on local SEO or Google Business Profile optimization are directed to `/contact/`
+- `/pricing.html`, `/free-scan.html`, `/account/`, and `/thank-you.html` stay reachable and point to Contact; `_redirects` sends those URLs to `/contact/`
 
 Build / refresh generated pages:
 

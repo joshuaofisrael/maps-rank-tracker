@@ -48,7 +48,7 @@ def footer_html(prefix: str) -> str:
 <p class="footer-guides"><strong>Free tools:</strong> <a href="{prefix}tools/gbp-optimization-checklist.html">GBP optimization &amp; suspension-recovery checklist</a> · <a href="{prefix}tools/citation-review-link-generator.html">Citation &amp; review-link generator</a> · <a href="{prefix}help/grid-scan-planner.html">Grid scan planner</a></p>
 <p><strong>About:</strong> RankFootprint is a free reference and tools site on Google Business Profile, local pack ranking, citations, reviews, and suspension recovery. It is operated by Joshua Israel Ventures LLC.</p>
 <p><a href="{prefix}about/">About</a> · <a href="{prefix}editorial/">Editorial policy</a> · <a href="{prefix}privacy.html">Privacy</a> · <a href="{prefix}contact/">Contact</a> · <a href="{prefix}terms.html">Terms</a> · <a href="{prefix}disclaimer.html">Disclaimer</a> · <a href="{prefix}image-policy/">Image policy</a></p>
-<p class="site-note"><a href="{prefix}pricing.html">Optional paid help</a></p>
+<p class="site-note">Need more help with local SEO or Google Business Profile optimization? <a href="{prefix}contact/">Contact us</a>.</p>
 <p class="site-note">RankFootprint is not affiliated with or endorsed by Google. Guides are general information, not a ranking guarantee. © 2026 Joshua Israel Ventures LLC.</p>
 </footer>"""
 

@@ -4,7 +4,7 @@
 
 ## Key facts
 - Audience: small business owners and marketers who manage a Google Business Profile.
-- The site publishes original guides and client-side tools. Guides and tools are free. Optional paid help is listed separately and is not a ranking guarantee.
+- The site publishes original guides and client-side tools. Guides and tools are free. Visitors who want more information on local SEO or Google Business Profile optimization can use the contact page.
 - Google's published local ranking factors are relevance, distance, and prominence.
 - Publisher: Joshua Israel Ventures LLC. Contact: https://rankfootprint.com/contact/
 - About: https://rankfootprint.com/about/
@@ -14,7 +14,7 @@
 - [Home](https://rankfootprint.com/): guide and tool hub
 - [Guides](https://rankfootprint.com/help/): all guides
 - [Free tools](https://rankfootprint.com/tools/): checklist, citation generator, grid planner
-- [Optional paid help](https://rankfootprint.com/pricing.html): secondary paid option; not part of the guide hub
+- [Contact](https://rankfootprint.com/contact/): questions, corrections, and more information on local SEO or Google Business Profile optimization
 
 ## Core guides
 - [Primary vs secondary GBP categories](https://rankfootprint.com/help/google-business-profile-categories-and-maps-rank.html)

@@ -74,7 +74,7 @@ def about():
 <li>Plain explanations of Google's published local-ranking factors: relevance, distance, and prominence.</li>
 </ul>
 <h2>What this site is not</h2>
-<p>The public site is a free reference. It is not affiliated with, endorsed by, or sponsored by Google. Nothing here guarantees a map position, a reinstatement, or a volume of calls. Optional paid help, if you want a person involved, is listed separately on the <a href="../pricing.html">optional paid help</a> page and is not part of the guides.</p>
+<p>The public site is a free reference. It is not affiliated with, endorsed by, or sponsored by Google. Nothing here guarantees a map position, a reinstatement, or a volume of calls. If you want more information on local SEO or Google Business Profile optimization, use the <a href="../contact/">contact page</a>.</p>
 <h2>How pages are maintained</h2>
 <p>Guides are updated when Google's published rules change or when a page is found to be wrong. Sources and the correction process are described in the <a href="../editorial/">editorial policy</a>.</p>
 </main>"""
@@ -101,7 +101,7 @@ def editorial():
 <h2>Sourcing</h2>
 <p>When Google has published a rule, we cite the relevant Google Business Profile Help or Search Central page. Practitioner surveys and common agency practice are labelled as opinion. We do not invent ranking formulas, reinstatement timelines, or client results.</p>
 <h2>Independence</h2>
-<p>Guides are not paid placements. RankFootprint does not sell Google ranking, review generation, or suspension reinstatement. Optional paid help is kept off the guide pages and out of the main navigation. If advertising is added later, ads will be labelled as ads and will not change the editorial recommendations on a page.</p>
+<p>Guides are not paid placements. RankFootprint does not sell Google ranking, review generation, or suspension reinstatement. If advertising is added later, ads will be labelled as ads and will not change the editorial recommendations on a page.</p>
 <h2>Updates and corrections</h2>
 <p>Each guide shows a last-updated date. We revise a page when a cited Google rule changes, when a tool's behaviour changes, or when a reader reports an error. Send corrections through the <a href="../contact/">contact form</a> with the page URL and the sentence in question.</p>
 <h2>Tools</h2>
@@ -125,7 +125,7 @@ def editorial():
 def contact():
     extra = crumbs(("Home", f"{SITE}/"), ("Contact", f"{SITE}/contact/")) + "<style>.sent{display:none;border:1px solid #2a9d8f;padding:1rem;border-radius:8px}.sent:target{display:block}</style>"
     body = """<main><h1>Contact us</h1>
-<p>Questions about a guide, a correction, or a privacy request? Send a message and we reply by email, usually within one business day. If you already bought optional paid help, include the business name and the email used at checkout.</p>
+<p>Questions about a guide, a correction, a privacy request, or more information on local SEO and Google Business Profile optimization? Send a message and we reply by email, usually within one business day. Include the business name, city, and what you want help understanding.</p>
 <div id="thanks" class="sent" role="status"><strong>Thanks, your message was sent.</strong> We'll reply by email soon.</div>
 <form action="https://formsubmit.co/4497ee41a1200e746e967998473d21da" method="POST">
 <input type="hidden" name="_subject" value="RankFootprint contact"><input type="hidden" name="_next" value="https://rankfootprint.com/contact/#thanks"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
@@ -142,7 +142,7 @@ def contact():
         page(
             "contact/index.html",
             "Contact RankFootprint",
-            "Contact RankFootprint, operated by Joshua Israel Ventures LLC, for guide corrections, questions, or privacy requests.",
+            "Contact RankFootprint, operated by Joshua Israel Ventures LLC, for guide corrections, privacy requests, or more information on local SEO and Google Business Profile optimization.",
             f"{SITE}/contact/",
             body,
             extra_head=extra,
@@ -155,11 +155,11 @@ def privacy():
 <p><em>Last updated {UPDATED}</em></p>
 <p>Joshua Israel Ventures LLC, a Florida limited liability company, operates RankFootprint and respects your privacy.</p>
 <h2>What we collect</h2>
-<p>If you use the contact form, we receive the name, email address, and message you submit. Free tools on this site run in your browser. Checklist ticks are stored in local storage on your device and are not sent to us. If you buy optional paid help, Stripe processes the payment.</p>
+<p>If you use the contact form, we receive the name, email address, and message you submit. Free tools on this site run in your browser. Checklist ticks are stored in local storage on your device and are not sent to us.</p>
 <h2>How we use it</h2>
 <p>We use contact-form details to reply to you and to handle correction or privacy requests. We do not sell personal information.</p>
 <h2>Sharing</h2>
-<p>We use service providers who help us run the site: Cloudflare (hosting, DNS, and privacy-focused analytics), GitHub Pages where applicable, Google Analytics, FormSubmit (formsubmit.co), which delivers contact-form submissions to our email inbox, and Stripe, which processes optional paid-help checkouts. We never see full card numbers. We share data otherwise only where law requires.</p>
+<p>We use service providers who help us run the site: Cloudflare (hosting, DNS, and privacy-focused analytics), GitHub Pages where applicable, Google Analytics, and FormSubmit (formsubmit.co), which delivers contact-form submissions to our email inbox. We share data otherwise only where law requires.</p>
 <h2>Analytics</h2>
 <p>We use Cloudflare Web Analytics to count page views and measure site performance. It is privacy-focused: it sets no cookies, does not use local storage, does not fingerprint you or track you across sites, and does not collect personal information such as your IP address for tracking. See Cloudflare's privacy policy for details.</p>
 <h2 id="google-analytics">Google Analytics</h2>
@@ -195,8 +195,6 @@ def terms():
 <p>Do not misuse the site, attempt to break it, scrape it in a way that degrades service, or present our guides as Google policy.</p>
 <h2>Tools</h2>
 <p>Checklist and generator tools run on your device. You are responsible for how you use generated text, review links, and citation fields.</p>
-<h2>Optional paid help</h2>
-<p>Paid plans, if you choose them, are billed through Stripe. Fees already paid are non-refundable except where law requires. Paid help does not guarantee rankings, reinstatement, traffic, or sales. Existing customers can manage billing from the <a href="account/">billing page</a>.</p>
 <h2>Liability</h2>
 <p>To the fullest extent permitted by law, the site is provided as is, and we are not liable for indirect or consequential losses arising from use of the guides or tools.</p>
 <h2>Governing law</h2>
@@ -328,99 +326,20 @@ def tools_hub():
     )
 
 
-def optional_paid():
-    extra = crumbs(("Home", f"{SITE}/"), ("Optional paid help", f"{SITE}/pricing.html"))
+def contact_forward(rel, title, canonical, prefix=""):
     body = f"""<main>
-<h1>Optional paid help</h1>
-<p class="byline">Last updated <time datetime="{ISO}">{UPDATED}</time></p>
-<p>The guides and tools on RankFootprint are free. This page is a quiet secondary option for people who want Joshua Israel Ventures LLC to do paid work. It is not required to use the site, and it does not change the editorial advice in the guides.</p>
-<p>Paid help does not buy a Google ranking, a guaranteed reinstatement, or a set number of calls. Checkout is handled by Stripe. After paying, reply to the receipt or use the <a href="contact/">contact form</a> with the business name, city, and the pages or profile you want reviewed.</p>
-<div class="cards">
-<div class="card"><h2>Starter</h2><p><strong>$19/mo</strong></p><p>Optional monthly help for one business.</p><p><a class="btn" href="https://buy.stripe.com/aFa8wQ0jS5858NN2rSb3r16" rel="noopener">Continue to Stripe checkout</a></p></div>
-<div class="card"><h2>Growth</h2><p><strong>$29/mo</strong></p><p>Optional monthly help covering two businesses.</p><p><a class="btn" href="https://buy.stripe.com/cNi8wQ5Ecbwte878Qgb3r17" rel="noopener">Continue to Stripe checkout</a></p></div>
-<div class="card"><h2>Agency</h2><p><strong>$49/mo</strong></p><p>Optional monthly help covering up to five businesses.</p><p><a class="btn" href="https://buy.stripe.com/9B63cw3w4aspggf4A0b3r18" rel="noopener">Continue to Stripe checkout</a></p></div>
-</div>
-<p>A one-time <a href="free-scan.html">$1 sample scan</a> is also available if you want a small paid check rather than a monthly plan. Existing customers can open the <a href="account/">billing portal</a>.</p>
-<p>See the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. Prefer to do the work yourself? Start with the <a href="help/">free guides</a> and <a href="tools/gbp-optimization-checklist.html">GBP checklist</a>.</p>
+<h1>{title}</h1>
+<p>RankFootprint is a free reference and tools site. If you want more information on local SEO or Google Business Profile optimization, use the contact page.</p>
+<p><a class="btn" href="{prefix}contact/">Contact us</a></p>
+<p>You can also browse the <a href="{prefix}help/">guides</a> or <a href="{prefix}tools/">free tools</a>.</p>
 </main>"""
     write(
-        "pricing.html",
+        rel,
         page(
-            "pricing.html",
-            "Optional paid help | RankFootprint",
-            "Optional paid local-search help from Joshua Israel Ventures LLC. The RankFootprint guides and tools remain free.",
-            f"{SITE}/pricing.html",
-            body,
-            extra_head=extra,
-            robots="index,follow",
-        ),
-    )
-
-
-def optional_scan():
-    extra = crumbs(("Home", f"{SITE}/"), ("Optional sample scan", f"{SITE}/free-scan.html")) + "<style>.sent{display:none;border:1px solid #2a9d8f;padding:1rem;border-radius:8px}.sent:target{display:block}</style>"
-    body = """<main>
-<h1>Optional $1 sample scan</h1>
-<p>This is a secondary paid option. The guides and tools on this site stay free. The sample scan costs $1, paid once through Stripe (<a href="https://buy.stripe.com/8x28wQc2Abwt4xx2rSb3r1T" rel="noopener">pay $1 here</a>). After paying, return here, tell us the business and one search phrase, and we email results.</p>
-<div id="sent" class="sent" role="status"><strong>Request received.</strong> We'll email your sample scan results.</div>
-<form id="scan" action="https://formsubmit.co/4497ee41a1200e746e967998473d21da" method="POST">
-<input type="hidden" name="_subject" value="RankFootprint sample scan request"><input type="hidden" name="_next" value="https://rankfootprint.com/free-scan.html#sent"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
-<div hidden><label for="_honey">Leave blank</label><input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off"></div>
-<label for="biz">Business name</label><input id="biz" name="business" required>
-<label for="loc">Business address or city/ZIP</label><input id="loc" name="address_city" required>
-<label for="kw">Search phrase (keyword)</label><input id="kw" name="keyword" placeholder="e.g. plumber near me" required>
-<label for="em">Email</label><input id="em" name="email" type="email" required>
-<p><button class="btn">Pay $1 and run my scan</button></p>
-<p><small>The scan runs only after the $1 payment is confirmed. See the <a href="privacy.html">Privacy Policy</a>.</small></p>
-</form>
-<p id="msg" role="status" hidden></p>
-<p>Prefer a free starting point? Use the <a href="tools/gbp-optimization-checklist.html">GBP checklist</a> or read <a href="help/how-to-read-a-maps-rank-grid.html">how to read a Maps rank grid</a>.</p>
-</main>"""
-    html = page(
-        "free-scan.html",
-        "Optional $1 sample scan | RankFootprint",
-        "Optional $1 Google Maps sample scan. RankFootprint guides and tools remain free.",
-        f"{SITE}/free-scan.html",
-        body,
-        extra_head=extra,
-    )
-    html = html.replace("</body>", '<script type="module" src="assets/free-scan.js"></script></body>')
-    write("free-scan.html", html)
-
-
-def thank_you():
-    body = """<main>
-<h1>Thank you</h1>
-<p>If you just completed a Stripe checkout, Stripe will email your receipt. Reply to that receipt, or use the <a href="contact/">contact form</a>, with the business name, city, and search phrases.</p>
-<p>You can manage a monthly plan from the <a href="account/">billing page</a>. Meanwhile, the <a href="help/">free guides</a> and <a href="tools/">free tools</a> stay available.</p>
-</main>"""
-    write(
-        "thank-you.html",
-        page(
-            "thank-you.html",
-            "Thank you | RankFootprint",
-            "Thanks for contacting RankFootprint or completing an optional paid checkout.",
-            f"{SITE}/thank-you.html",
-            body,
-            robots="noindex,follow",
-        ),
-    )
-
-
-def account():
-    body = """<main>
-<h1>Billing</h1>
-<p>Existing customers can manage a monthly plan in the Stripe billing portal. This page is not part of the free guides.</p>
-<p><a class="btn" href="https://billing.stripe.com/p/login/bJeaEY2s0585fcbeaAb3q00" rel="noopener">Open the billing portal</a></p>
-<p>Need help? Use the <a href="../contact/">contact form</a>.</p>
-</main>"""
-    write(
-        "account/index.html",
-        page(
-            "account/index.html",
-            "Billing | RankFootprint",
-            "Manage an existing RankFootprint paid plan in the Stripe billing portal.",
-            f"{SITE}/account/",
+            rel,
+            f"{title} | RankFootprint",
+            "This RankFootprint URL now directs visitors to the contact page for more information on local SEO and Google Business Profile optimization.",
+            canonical,
             body,
             robots="noindex,follow",
         ),
@@ -482,10 +401,10 @@ def main():
     image_policy()
     help_hub()
     tools_hub()
-    optional_paid()
-    optional_scan()
-    thank_you()
-    account()
+    contact_forward("pricing.html", "Ask about local SEO help", f"{SITE}/pricing.html")
+    contact_forward("free-scan.html", "Sample scans are no longer offered", f"{SITE}/free-scan.html")
+    contact_forward("thank-you.html", "Thank you", f"{SITE}/thank-you.html")
+    contact_forward("account/index.html", "This account page has moved", f"{SITE}/account/", prefix="../")
     retired("results/index.html", "Shared scan results are retired", "../help/how-to-read-a-maps-rank-grid.html", "Read how Maps grids work", f"{SITE}/results/")
     retired("app/index.html", "The scan preview is retired", "../help/grid-scan-planner.html", "Open the free grid planner", f"{SITE}/app/")
     not_found()
