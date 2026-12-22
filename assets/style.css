@@ -22,3 +22,29 @@ footer{border-top:1px solid #d5e2de;font-size:.9rem;color:#33464f}:focus-visible
 .photo{margin:1.2rem auto;max-width:1000px;padding:0 1rem}.photo img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 24px rgba(16,33,43,.18)}.photo figcaption{font-size:.9rem;color:#4a5d66;margin-top:.5rem}
 .hero{background:linear-gradient(135deg,#0b3d5c,#1f7a5c)}.card{transition:box-shadow .2s,transform .2s}.card:hover{box-shadow:0 6px 18px rgba(16,33,43,.12);transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+.hero p.lede{max-width:42rem;margin:0 auto 1.2rem;font-size:1.1rem}
+.hero .btn + .btn{margin-left:.6rem;background:#fff;color:var(--brand)}
+.kicker{letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;font-weight:700;color:#d7efe6;margin:0 0 .6rem}
+.toc{background:#fff;border:1px solid #d5e2de;border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}
+.note{background:#eef6f2;border-left:4px solid var(--acc);padding:.8rem 1rem;margin:1rem 0}
+.warn{background:#fff6e8;border-left:4px solid #c47b12;padding:.8rem 1rem;margin:1rem 0}
+.callout{background:#fff;border:1px solid #d5e2de;border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}
+article h2{margin-top:1.8rem}
+article table{width:100%;max-width:100%;border-collapse:collapse;margin:1rem 0;background:#fff;display:block;overflow-x:auto}
+article th,article td{border:1px solid #d5e2de;padding:.5rem .65rem;text-align:left;vertical-align:top}
+article th{background:#e8f1ed}
+.tool-panel{background:#fff;border:1px solid #d5e2de;border-radius:10px;padding:1.2rem;margin:1rem 0}
+.progress{height:.7rem;background:#e3eeea;border-radius:99px;overflow:hidden;margin:.6rem 0 1rem}
+.progress > span{display:block;height:100%;background:var(--acc);width:0}
+.check-group{margin:1.2rem 0}
+.check-group label{font-weight:500;display:flex;gap:.6rem;align-items:flex-start;margin:.45rem 0}
+.check-group input{width:auto;margin-top:.3rem}
+textarea,select{width:100%;max-width:640px;padding:.6rem;border:1px solid #6b7f78;border-radius:6px;font:inherit}
+.out-box{background:#10212b;color:#f4fbf8;padding:1rem;border-radius:8px;white-space:pre-wrap;overflow:auto}
+.copy-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+.muted{color:#4a5d66}
+.guide-list{padding-left:1.2rem}
+.guide-list li{margin:.55rem 0}
+.site-note{font-size:.9rem}

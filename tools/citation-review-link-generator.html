@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local citation and review-link generator | RankFootprint</title><meta name="description" content="Free tool that formats a canonical NAP block, directory citation fields, and a Google review link from a Place ID."><meta name="robots" content="index,follow"><link rel="canonical" href="https://rankfootprint.com/tools/citation-review-link-generator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="RankFootprint"><meta property="og:title" content="Local citation and review-link generator | RankFootprint"><meta property="og:description" content="Free tool that formats a canonical NAP block, directory citation fields, and a Google review link from a Place ID."><meta property="og:url" content="https://rankfootprint.com/tools/citation-review-link-generator.html"><meta property="og:image" content="https://rankfootprint.com/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="RankFootprint local search reference"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Local citation and review-link generator | RankFootprint"><meta name="twitter:description" content="Free tool that formats a canonical NAP block, directory citation fields, and a Google review link from a Place ID."><meta name="twitter:image" content="https://rankfootprint.com/assets/og-image.png">
+<meta name="theme-color" content="#0b3d5c"><link rel="manifest" href="../site.webmanifest"><link rel="apple-touch-icon" href="../assets/logo.svg"><link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"RankFootprint","url":"https://rankfootprint.com/","publisher":{"@type":"Organization","@id":"https://rankfootprint.com/#org","name":"RankFootprint","legalName":"Joshua Israel Ventures LLC","url":"https://rankfootprint.com/","logo":"https://rankfootprint.com/assets/logo.svg","brand":{"@type":"Brand","name":"RankFootprint"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rankfootprint.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://rankfootprint.com/tools/"},{"@type":"ListItem","position":3,"name":"Citation and review-link generator","item":"https://rankfootprint.com/tools/citation-review-link-generator.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Citation and review-link generator","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://rankfootprint.com/tools/citation-review-link-generator.html"}</script><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZB0BKNS2XN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZB0BKNS2XN');
+</script>
+</head><body>
+<header><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="40" height="40" decoding="async"> RankFootprint</a><nav><a href="../help/">Guides</a><a href="../tools/">Free tools</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav></header>
+<main>
+<h1>Local citation and review-link generator</h1>
+<p class="byline">Free client-side tool · Last updated <time datetime="2026-12-22">22 December 2026</time></p>
+<p>Enter the canonical business details once. The tool formats a NAP block, directory fields, a Google review URL, and a Maps place URL. It runs in this browser and does not look up Place IDs for you.</p>
+<div class="tool-panel">
+<label for="mode">Business setup</label>
+<select id="mode"><option value="storefront">Storefront or hybrid (customers visit)</option><option value="service">Service-area business (address hidden)</option></select>
+<label for="name">Business name</label><input id="name" autocomplete="organization" placeholder="Northside Dental">
+<label for="phone">Primary phone</label><input id="phone" autocomplete="tel" placeholder="(555) 010-0199">
+<label for="site">Website</label><input id="site" autocomplete="url" placeholder="https://example.com">
+<div id="storefront-fields">
+<label for="street">Street address</label><input id="street" placeholder="120 Main Street">
+<label for="suite">Suite or unit (optional)</label><input id="suite" placeholder="Ste 4">
+<label for="city">City</label><input id="city" placeholder="Ann Arbor">
+<label for="region">State or region</label><input id="region" placeholder="MI">
+<label for="postal">Postal code</label><input id="postal" placeholder="48104">
+</div>
+<div id="sab-fields" hidden>
+<label for="area">Service area, in words</label><input id="area" placeholder="Ann Arbor, Ypsilanti, and nearby townships">
+</div>
+<label for="place">Google Place ID</label><input id="place" placeholder="ChIJ...">
+<p class="muted">Find a Place ID with Google's Place ID finder, or from a Maps URL your team already uses. Test the generated review link on a phone before you publish it.</p>
+</div>
+<h2>Generated output</h2>
+<pre class="out-box" id="out" role="status"></pre>
+<p class="copy-row"><button class="btn" type="button" id="copy">Copy output</button> <span id="copied" role="status"></span></p>
+<p>Use the same strings on every citation. For the cleanup order, read <a href="../help/nap-consistency-and-google-maps.html">NAP citation cleanup</a>. For review requests, read <a href="../help/do-google-reviews-affect-maps-ranking.html">review strategy</a>.</p>
+</main>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const out = $("out");
+  function val(id){ return $(id).value.trim(); }
+  function napLines(){
+    const name = val("name");
+    const phone = val("phone");
+    const site = val("site");
+    const mode = val("mode");
+    const lines = [];
+    if (name) lines.push(name);
+    if (mode === "storefront") {
+      const street = [val("street"), val("suite")].filter(Boolean).join(", ");
+      const cityline = [val("city"), val("region"), val("postal")].filter(Boolean).join(", ");
+      if (street) lines.push(street);
+      if (cityline) lines.push(cityline);
+    } else {
+      const area = val("area");
+      if (area) lines.push("Service area: " + area);
+    }
+    if (phone) lines.push(phone);
+    if (site) lines.push(site);
+    return lines;
+  }
+  function reviewUrl(){
+    const place = val("place");
+    if (!place) return "";
+    return "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(place);
+  }
+  function mapsUrl(){
+    const place = val("place");
+    if (!place) return "";
+    return "https://www.google.com/maps/search/?api=1&query=Google&query_place_id=" + encodeURIComponent(place);
+  }
+  function render(){
+    const lines = napLines();
+    const review = reviewUrl();
+    const maps = mapsUrl();
+    const chunks = [];
+    chunks.push("Canonical NAP");
+    chunks.push(lines.length ? lines.join("\n") : "(enter the business details)");
+    chunks.push("");
+    chunks.push("Citation fields");
+    chunks.push("Name: " + (val("name") || ""));
+    chunks.push("Phone: " + (val("phone") || ""));
+    chunks.push("Website: " + (val("site") || ""));
+    if (val("mode") === "storefront") {
+      chunks.push("Street: " + [val("street"), val("suite")].filter(Boolean).join(", "));
+      chunks.push("City: " + val("city"));
+      chunks.push("Region: " + val("region"));
+      chunks.push("Postal code: " + val("postal"));
+    } else {
+      chunks.push("Address display: hide street address; customers do not visit");
+      chunks.push("Service area: " + val("area"));
+    }
+    chunks.push("");
+    chunks.push("Google review link");
+    chunks.push(review || "(paste a Place ID that starts with ChIJ...)");
+    chunks.push("");
+    chunks.push("Google Maps place link");
+    chunks.push(maps || "(Place ID required)");
+    out.textContent = chunks.join("\n");
+  }
+  ["name","phone","site","mode","street","suite","city","region","postal","area","place"].forEach(id => {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  $("mode").addEventListener("change", () => {
+    const store = val("mode") === "storefront";
+    $("storefront-fields").hidden = !store;
+    $("sab-fields").hidden = store;
+    render();
+  });
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(out.textContent); $("copied").textContent = "Copied."; }
+    catch { $("copied").textContent = "Copy failed. Select the text instead."; }
+  });
+  $("mode").dispatchEvent(new Event("change"));
+})();
+</script>
+
+<footer>
+<p class="footer-guides"><strong>Guides:</strong> <a href="../help/google-business-profile-categories-and-maps-rank.html">GBP categories</a> · <a href="../help/fix-google-business-profile-suspension.html">Fix GBP suspensions</a> · <a href="../help/service-area-business-google-maps-ranking.html">Service-area vs storefront</a> · <a href="../help/nap-consistency-and-google-maps.html">NAP citation cleanup</a> · <a href="../help/how-to-rank-higher-in-the-local-map-pack.html">Local 3-pack ranking factors</a> · <a href="../help/do-google-reviews-affect-maps-ranking.html">Review strategy</a></p>
+<p class="footer-guides"><strong>Free tools:</strong> <a href="../tools/gbp-optimization-checklist.html">GBP optimization &amp; suspension-recovery checklist</a> · <a href="../tools/citation-review-link-generator.html">Citation &amp; review-link generator</a> · <a href="../help/grid-scan-planner.html">Grid scan planner</a></p>
+<p><strong>About:</strong> RankFootprint is a free reference and tools site on Google Business Profile, local pack ranking, citations, reviews, and suspension recovery. It is operated by Joshua Israel Ventures LLC.</p>
+<p><a href="../about/">About</a> · <a href="../editorial/">Editorial policy</a> · <a href="../privacy.html">Privacy</a> · <a href="../contact/">Contact</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../image-policy/">Image policy</a></p>
+<p class="site-note">Need more help with local SEO or Google Business Profile optimization? <a href="../contact/">Contact us</a>.</p>
+<p class="site-note">RankFootprint is not affiliated with or endorsed by Google. Guides are general information, not a ranking guarantee. © 2026 Joshua Israel Ventures LLC.</p>
+</footer><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6592f9e7337a40888bc3cc3e31e921a8"}'></script></body></html>
