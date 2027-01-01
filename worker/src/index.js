@@ -1,10 +1,9 @@
 import { providers } from "./providers.js";
 import { buildGrid } from "./grid.js";
-import { json, cors, clean, emailOk, randomId, now } from "./util.js";
+import { json, cors, clean, randomId, now } from "./util.js";
 import { reserveSearches, usageStatus, sampleState } from "./usage.js";
-import { sendEmail, scanResultEmail } from "./email.js";
 import * as auth from "./auth.js";
-import * as billing from "./stripe.js";
+// stripe.js kept in tree but unused: checkout/billing routes return 410 below.
 
 const PLAN_LIMITS = { free: 0, starter: 5, growth: 7, agency: 9 }; // max grid size per plan
 const SITE = "https://rankfootprint.com";
@@ -21,17 +20,6 @@ async function runGrid(env, adapter, points, query, target) {
     catch { out.push({ row: p.row, col: p.col, lat: p.lat, lng: p.lng, rank: null, error: true }); }
   }
   return out;
-}
-async function freeScanAllowed(env, email, ip) {
-  const day = new Date().toISOString().slice(0, 10), max = +(env.FREE_SCANS_PER_DAY || 20);
-  const keys = [[`email:${email}`, 1], [`ip:${ip}`, +(env.FREE_SCANS_PER_IP_DAY || 1)], ["global", max]];
-  for (const [k, lim] of keys) {
-    const r = await env.DB.prepare("SELECT n,day FROM free_scan_limits WHERE k=?1").bind(k).first();
-    if (r && r.day === day && r.n >= lim) return false;
-  }
-  for (const [k] of keys) await env.DB.prepare(`INSERT INTO free_scan_limits (k,n,day) VALUES (?1,1,?2)
-    ON CONFLICT(k) DO UPDATE SET n = CASE WHEN day=?2 THEN n+1 ELSE 1 END, day=?2`).bind(k, day).run();
-  return true;
 }
 async function saveScan(env, s) {
   await env.DB.prepare(`INSERT INTO scans (id,user_id,email,business,keyword,location,center_lat,center_lng,grid_size,radius_km,provider,demo,results,created_at)
@@ -82,47 +70,26 @@ export default {
         return json(env, req, { signedIn: true, email: u.email, plan: u.plan, maxGrid: PLAN_LIMITS[u.plan] ?? 0, scans: scans.results });
       }
 
-      if (path === "/api/stripe/webhook" && req.method === "POST") {
-        const payload = await req.text();
-        if (!(await billing.verifyWebhook(env, payload, req.headers.get("Stripe-Signature")))) return new Response("bad signature", { status: 400 });
-        await billing.applyEvent(env, JSON.parse(payload));
-        return new Response("ok");
+      if (path === "/api/stripe/webhook") {
+        // Disabled: on-site Stripe removed. Keep path for history; do not process events.
+        return json(env, req, {
+          error: "On-site payments are disabled. Request a quote; we reply by email with a price.",
+          code: "payments_disabled",
+          quote: "https://rankfootprint.com/quote.html"
+        }, 410);
       }
 
       if (req.method !== "POST") return json(env, req, { error: "Not found" }, 404);
       let body; try { body = await req.json(); } catch { return json(env, req, { error: "Invalid JSON" }, 400); }
 
-      // Free 3x3 scan: locate business (1 search) + 9 grid points = 10 searches against the monthly cap.
+      // Public sample-scan purchase path disabled (1 Jan 2027). Use FormSubmit quote form.
       if (path === "/api/free-scan") {
-        const email = String(body.email || "").toLowerCase().trim(), business = clean(body.business), location = clean(body.location), keyword = clean(body.keyword, 80);
-        if (body.website) return json(env, req, { ok: true }); // honeypot
-        if (!emailOk(email) || !business || !location || !keyword) return json(env, req, { error: "Email, business, city/ZIP and search phrase are required" }, 400);
-        const warming = { error: "Scan service warming up. Live scans start very soon.", code: "warming_up" };
-        if (!env.DB || !env.USAGE) return json(env, req, warming, 503);
-        if (providerName === "serpapi" && !env.SERPAPI_KEY) return json(env, req, warming, 503);
         const st = await sampleState(env);
-        if (body.session_id && !body.paid_session) body.paid_session = body.session_id;
-        if (body.paid_session) { // $1 sample scan: only after a verified, unused Stripe payment
-          if (!st.paid_switch) return json(env, req, { error: "Paid sample scans are not switched on yet.", code: "paid_off" }, 403);
-          const claim = await billing.claimSampleSession(env, String(body.paid_session));
-          if (!claim.ok) return json(env, req, claim.pending
-            ? { error: "We haven't received confirmation of this $1 payment yet.", code: "payment_pending" }
-            : { error: "We couldn't verify an unused $1 payment for this scan.", code: "payment_unverified" }, 402);
-          const cap = await reserveSearches(env, 10, "paid");
-          if (!cap.ok) return json(env, req, { error: "Scan capacity is full this month. Reply to your receipt and we'll run it by hand or refund you.", code: "capacity" }, 429);
-        } else return json(env, req, { error: "The sample scan is $1.", code: "payment_required", checkout: st.checkout }, 402);
-        const place = await adapter.locate(env, business, location);
-        if (!place) return json(env, req, { error: "We couldn't find that business on Google Maps. Check the name and city." }, 404);
-        const results = await runGrid(env, adapter, buildGrid(place.lat, place.lng, 3, +(env.FREE_RADIUS_KM || 3)), keyword, place.place_id || place.title || business);
-        const scan = { id: randomId(16), email, business: place.title || business, keyword, location, center: { lat: place.lat, lng: place.lng },
-          grid_size: 3, radius_km: +(env.FREE_RADIUS_KM || 3), provider: providerName, demo: providerName === "mock", results, created_at: now() };
-        await saveScan(env, scan);
-        await env.DB.prepare("INSERT INTO leads (email,business,keyword,location,note,scan_id,created_at) VALUES (?1,?2,?3,?4,?5,?6,?7)")
-          .bind(email, business, keyword, location, clean(body.note, 500), scan.id, scan.created_at).run();
-        const shareUrl = `${SITE}/results/?id=${scan.id}`;
-        scan.summary = summarize(results);
-        const mail = await sendEmail(env, { to: email, ...scanResultEmail(scan, shareUrl) });
-        return json(env, req, { ok: true, id: scan.id, url: shareUrl, demo: scan.demo, emailed: mail.sent, summary: scan.summary });
+        return json(env, req, {
+          error: "Sample scans are quoted on request. No payment is taken on this site.",
+          code: "payments_disabled",
+          quote: st.quote || "https://rankfootprint.com/quote.html?want=3%C3%973%20sample%20scan"
+        }, 410);
       }
 
       // Paid scans: signed-in users, grid size limited by plan.
@@ -130,7 +97,7 @@ export default {
         const u = await auth.currentUser(env, req);
         if (!u) return json(env, req, { error: "Sign in required" }, 401);
         const n = +body.grid_size, max = PLAN_LIMITS[u.plan] ?? 0;
-        if (![3, 5, 7, 9].includes(n) || n > max) return json(env, req, { error: max ? `Your plan allows grids up to ${max}×${max}` : "Custom scans need a paid plan. Your free 3×3 scan is on the free scan page." }, 403);
+        if (![3, 5, 7, 9].includes(n) || n > max) return json(env, req, { error: max ? `Your plan allows grids up to ${max}×${max}` : "Custom scans need an accepted plan quote. Request one at /quote.html." }, 403);
         const lat = +body.lat, lng = +body.lng, radius = Math.min(Math.max(+body.radius_km || 3, 0.2), 40);
         const keyword = clean(body.keyword, 80), target = clean(body.target);
         if (!isFinite(lat) || !isFinite(lng) || !keyword || !target) return json(env, req, { error: "lat, lng, keyword, target required" }, 400);
@@ -146,10 +113,12 @@ export default {
       if (path === "/api/auth/request") { const r = await auth.requestLink(env, body.email); return json(env, req, r.body, r.status); }
       if (path === "/api/auth/logout") return json(env, req, { ok: true }, 200, { "Set-Cookie": await auth.logout(env, req) });
       if (path === "/api/billing/portal") {
-        const u = await auth.currentUser(env, req);
-        if (!u) return json(env, req, { error: "Sign in required" }, 401);
-        const r = await billing.portalUrl(env, u);
-        return json(env, req, r, r.url ? 200 : 400);
+        // Disabled: Stripe billing portal removed. Point clients at the quote form.
+        return json(env, req, {
+          error: "On-site billing is disabled. Request a quote; we reply by email with a price.",
+          code: "payments_disabled",
+          quote: "https://rankfootprint.com/quote.html"
+        }, 410);
       }
       return json(env, req, { error: "Not found" }, 404);
     } catch (e) {

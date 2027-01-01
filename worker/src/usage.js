@@ -30,7 +30,7 @@ export async function usageStatus(env) {
     free_scans_available: 0, sample_price_usd: 1, paid_reserve: +(env.PAID_RESERVE || 0), cap };
 }
 
-// Sample scan state: every sample scan costs $1 (Joshua, 27 Oct 2026). No free fallback, no monthly free reset.
+// Sample scan state: quote-only (1 Jan 2027). No on-site checkout URL.
 async function serpLeft(env) {
   if (!env.SERPAPI_KEY) return null;
   const c = await env.USAGE.get("serp_left"); if (c != null) return +c;
@@ -41,6 +41,13 @@ async function serpLeft(env) {
   } catch { return null; }
 }
 export async function sampleState(env) {
-  const payReady = env.PAID_SAMPLE_ENABLED === "true" && !!env.STRIPE_WEBHOOK_SECRET && !!env.SAMPLE_PAYMENT_URL;
-  return { mode: "paid", price_usd: 1, checkout: env.SAMPLE_PAYMENT_URL || null, free_scans_left: 0, paid_switch: payReady };
+  return {
+    mode: "quote",
+    price_usd: null,
+    price_guide_usd: 1,
+    checkout: null,
+    quote: "https://rankfootprint.com/quote.html?want=3%C3%973%20sample%20scan",
+    free_scans_left: 0,
+    paid_switch: false
+  };
 }
