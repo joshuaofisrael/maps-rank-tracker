@@ -19,17 +19,16 @@ FREE_RADIUS_KM = "3"
 ALLOWED_ORIGIN = "https://rankfootprint.com,https://www.rankfootprint.com"
 API_BASE = "https://rankfootprint-api.joshofisrael.workers.dev"
 SAMPLE_FLOOR_PCT = "15"           # free sample scans stop when live SerpApi credits would fall below 15% of quota
-PAID_SAMPLE_ENABLED = "true"      # $1 sample auto-switch: used only once free capacity runs out. Payment verified by signed webhook (STRIPE_WEBHOOK_SECRET)
-SAMPLE_PAYMENT_URL = "https://buy.stripe.com/8x28wQc2Abwt4xx2rSb3r1T"
-SAMPLE_PAYMENT_LINK_ID = "plink_1UV8eBK3OWN3aipgCM34q1X0"   # price_1UV8e4K3OWN3aipgNCLBv512, $1 one-time
+PAID_SAMPLE_ENABLED = "false"     # on-site paid samples disabled 1 Jan 2027; use /quote.html
+SAMPLE_PAYMENT_URL = ""           # was Stripe Payment Link; left empty (payments disabled)
+SAMPLE_PAYMENT_LINK_ID = ""       # was Stripe payment link id; left empty (payments disabled)
 EMAIL_ENABLED = "false"           # flip to "true" only after Resend domain verification + Joshua's OK
 EMAIL_FROM = "RankFootprint <scans@rankfootprint.com>"
 
 # Secrets (never commit). `npx wrangler secret put NAME`:
 #   SERPAPI_KEY            (required for live scans; until set, /api/free-scan returns 503 code "warming_up")
 #   RESEND_API_KEY         (optional, results + magic-link emails)
-#   STRIPE_SECRET_KEY      (restricted key: customers read, billing portal sessions write)
-#   STRIPE_WEBHOOK_SECRET  (endpoint: <API_BASE>/api/stripe/webhook; checkout.session.completed records $1 samples in paid_samples)
+# Stripe secrets are unused: /api/stripe/webhook and /api/billing/portal return 410 pointing at /quote.html
 
 [[d1_databases]]
 binding = "DB"
